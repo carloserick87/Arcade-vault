@@ -109,6 +109,7 @@ Nuevos:
 - `components/game-card.tsx` (cliente: tilt con ratón)
 - `components/library.tsx` (cliente: búsqueda + chips)
 - `components/leaderboard.tsx` (servidor)
+- `components/game-detail.tsx` (servidor: `GameDetail` + `GameDetailSkeleton`)
 - `components/game-player.tsx` (cliente)
 - `components/auth-form.tsx` (cliente)
 - `components/hall-of-fame.tsx` (cliente)
@@ -187,6 +188,8 @@ Modificados:
 - **No:** `?juego=` en la URL. Queda para otro spec si hace falta compartir.
 - **Sí:** decorativos copiados sin función (créditos, GOOGLE/GITHUB). El nombre de usuario en el nav cierra sesión como en la plantilla.
 - **Sí:** `user` es `null` en el render de servidor y se lee de `localStorage` tras montar. Evita errores de hidratación.
+- **Sí:** en `/juegos/[id]` y `/juegos/[id]/jugar` la página no hace `await params`; un componente async dentro de `<Suspense>` con esqueleto lo lee. Next 16.3+ (Instant Navigations) marca error si `params` se lee fuera de Suspense, aunque haya `generateStaticParams`.
+- **No:** `export const instant = false`. Más simple, pero la navegación deja de ser instantánea.
 - **Sí:** ignorar `references/**` en ESLint. Son prototipos de diseño, no código de la app; sin esto `npm run lint` nunca pasa.
 - **Nota:** el prompt inicial dice "Arcade Bot"; se interpreta como Arcade Vault (nombre del proyecto y de las plantillas).
 
@@ -197,6 +200,7 @@ Modificados:
 | Hidratación: `localStorage` no existe en servidor | Leer sesión en `useEffect`/`useSyncExternalStore` con snapshot de servidor `null`. |
 | Cache Components exige Suspense para datos dinámicos en rutas `[id]` | `generateStaticParams` con los 8 ids; datos mock son estáticos. Consultar docs locales de Next 16.5. |
 | `toLocaleString("es-ES")` distinto entre servidor y cliente | Node incluye ICU completo; si hay mismatch, formatear con `Intl.NumberFormat("es-ES")` compartido. |
+| `notFound()` dentro de `<Suspense>` responde HTTP 200 (el 404 se decide antes del streaming) | Aceptado: la UI 404 se muestra igual e incluye `noindex`. El criterio de aceptación verifica la UI, no el código HTTP. |
 | `localStorage` bloqueado (modo privado) | `try/catch` en lecturas/escrituras; la app sigue funcionando sin persistir. |
 | Clases de `styles.css` faltantes o distintas en `globals.css` | Verificación visual contra la plantilla; corregir la clase migrada o resolver con Tailwind. |
 | Un Client Component importa `app/data/` directamente | Convención: solo páginas (servidor) llaman a `app/data/`; revisar imports en code review. |

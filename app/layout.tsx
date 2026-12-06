@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Courier_Prime, JetBrains_Mono, Press_Start_2P } from "next/font/google";
+import { Suspense } from "react";
+import { Nav, NavFallback } from "@/components/nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SessionProvider } from "@/lib/session";
 import "./globals.css";
@@ -41,6 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="av-noise" aria-hidden="true" />
         <div id="root">
           <SessionProvider>
+            <Suspense fallback={<NavFallback />}>
+              <Nav />
+            </Suspense>
             <main className="av-main">{children}</main>
             <SiteFooter />
           </SessionProvider>

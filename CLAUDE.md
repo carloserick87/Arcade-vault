@@ -4,19 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
+
+## Skills
+Always use /frontend-design to design the user interface.
+
 ## Project
 
 Arcade Vault: online platform to play games and compete for highest score. Currently a fresh `create-next-app` scaffold — no game/domain code yet.
 
 Workflow is Spec Driven Design via the `/spec` and `/spec-impl` skills from https://github.com/Klerith/fernando-skills (`npx skills@latest add Klerith/fernando-skills`). Write a spec before implementing features.
-
-## Commands
-
-- `npm run dev` — dev server (Turbopack), http://localhost:3000
-- `npm run build` / `npm start` — production build / serve
-- `npm run lint` — ESLint (flat config, `eslint-config-next` core-web-vitals + typescript)
-- `npx tsc --noEmit` — typecheck
-- No test runner configured yet.
 
 ## Stack & non-default config
 

@@ -122,6 +122,7 @@ Modificados:
 
 - `app/layout.tsx` → envuelve con `SessionProvider`, añade `Nav`, `<main className="av-main">` y `SiteFooter`.
 - `app/page.tsx` → renderiza Biblioteca (quita su propio `<main>`).
+- `eslint.config.mjs` → añade `references/**` a `globalIgnores` (las plantillas usan globals de React UMD y rompen `npm run lint`).
 - `app/globals.css` → solo correcciones a clases ya migradas si difieren de `references/templates/styles.css`; sin clases nuevas.
 
 ## Plan de implementación
@@ -186,6 +187,7 @@ Modificados:
 - **No:** `?juego=` en la URL. Queda para otro spec si hace falta compartir.
 - **Sí:** decorativos copiados sin función (créditos, GOOGLE/GITHUB). El nombre de usuario en el nav cierra sesión como en la plantilla.
 - **Sí:** `user` es `null` en el render de servidor y se lee de `localStorage` tras montar. Evita errores de hidratación.
+- **Sí:** ignorar `references/**` en ESLint. Son prototipos de diseño, no código de la app; sin esto `npm run lint` nunca pasa.
 - **Nota:** el prompt inicial dice "Arcade Bot"; se interpreta como Arcade Vault (nombre del proyecto y de las plantillas).
 
 ## Riesgos

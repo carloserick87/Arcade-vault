@@ -110,7 +110,7 @@ Nuevos:
 - `components/library.tsx` (cliente: búsqueda + chips)
 - `components/leaderboard.tsx` (servidor)
 - `components/game-detail.tsx` (servidor: `GameDetail` + `GameDetailSkeleton`)
-- `components/game-player.tsx` (cliente)
+- `components/game-player.tsx` (cliente: `GamePlayer` + `GamePlayerSkeleton`)
 - `components/auth-form.tsx` (cliente)
 - `components/hall-of-fame.tsx` (cliente)
 - `app/juegos/[id]/page.tsx`

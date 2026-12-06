@@ -65,11 +65,10 @@ function writeUser(user: User | null) {
   listeners.forEach((l) => l());
 }
 
-const SessionContext = createContext<SessionContextValue | null>(null);
+type SessionActions = Omit<SessionContextValue, "user">;
+const SessionContext = createContext<SessionActions | null>(null);
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
-  const user = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
   const login = useCallback((u: User | null) => writeUser(u), []);
   const signOut = useCallback(() => writeUser(null), []);
   const saveScore = useCallback((entry: Omit<SavedScore, "at">) => {
@@ -82,7 +81,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ user, login, signOut, saveScore }), [user, login, signOut, saveScore]);
+  const value = useMemo(() => ({ login, signOut, saveScore }), [login, signOut, saveScore]);
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
@@ -90,5 +89,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 export function useSession(): SessionContextValue {
   const ctx = useContext(SessionContext);
   if (!ctx) throw new Error("useSession debe usarse dentro de <SessionProvider>");
-  return ctx;
+  // `user` se lee en cada consumidor (no vía contexto): así cada componente hidrata con
+  // el snapshot de servidor (null), incluso dentro de un <Suspense> que hidrata más tarde.
+  const user = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return { user, ...ctx };
 }

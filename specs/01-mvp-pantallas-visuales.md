@@ -138,7 +138,7 @@ Modificados:
 8. Crear `components/game-player.tsx` y `app/juegos/[id]/jugar/page.tsx` (mismos `generateStaticParams`/`notFound`). Verificar: puntuación sube, PAUSA congela y muestra overlay, FIN abre modal, GUARDAR añade entrada a `av_scores` y muestra toast, JUGAR DE NUEVO reinicia, SALIR vuelve al detalle.
 9. Crear `components/auth-form.tsx` y `app/acceso/page.tsx`. Verificar: login guarda `av_user` y redirige a `/`; nav muestra el nombre; JUGAR COMO INVITADO deja `user` en `null`; pulsar el nombre cierra sesión.
 10. Crear `components/hall-of-fame.tsx` y `app/salon/page.tsx`. Verificar: cambiar de pestaña cambia podio y tabla; con sesión aparece la fila "TU MEJOR MARCA EN …".
-11. Ejecutar `npm run build` y corregir errores de prerender/Cache Components.
+
 
 ## Criterios de aceptación
 

@@ -67,6 +67,10 @@
   button, input, select { font: inherit; color: inherit; }
 
   a { color: inherit; text-decoration: none; }
+
+  /* La plantilla hereda el bold por defecto del navegador en los títulos (negrita sintetizada sobre
+     Press Start 2P, que solo tiene peso 400). El preflight de Tailwind lo pone a `inherit`. */
+  h1, h2, h3, h4, h5, h6 { font-weight: bold; }
 }
 
 @layer components {
@@ -326,7 +330,8 @@
   }
   .av-search:focus-within { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0,245,255,0.35); }
   .av-search input {
-    flex: 1; background: transparent; border: 0; outline: 0;
+    /* padding 1px 2px = default del navegador en el que se apoya la plantilla; el preflight de Tailwind lo pone a 0 */
+    flex: 1; background: transparent; border: 0; outline: 0; padding: 1px 2px;
     color: var(--ink); font-size: 13px; letter-spacing: 0.04em;
   }
   .av-search input::placeholder { color: var(--ink-faint); }

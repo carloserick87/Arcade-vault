@@ -45,7 +45,8 @@ function NavView({ pathname }: { pathname: string | null }) {
             {user.name} ▾
           </button>
         ) : (
-          <Link href="/acceso" className="btn auth-btn">Iniciar Sesión</Link>
+          // text-center: un <button> centra el texto por defecto, un <a> no (se nota al partirse en 2 líneas en móvil)
+          <Link href="/acceso" className="btn auth-btn text-center">Iniciar Sesión</Link>
         )}
         <button type="button" className="btn ghost hamburger" onClick={() => setOpen(true)} aria-label="Menú">
           ≡

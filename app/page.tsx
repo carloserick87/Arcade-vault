@@ -1,7 +1,7 @@
-import { CATS, getGames } from "@/app/data/games";
-import { Library } from "@/components/library";
+import { getGames } from "@/app/data/games";
+import { Landing } from "@/components/home/landing";
 
 export default async function Home() {
   const games = await getGames();
-  return <Library games={games} cats={CATS} />;
+  return <Landing games={games.slice(0, 6)} />;
 }

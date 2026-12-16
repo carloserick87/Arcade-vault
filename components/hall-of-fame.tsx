@@ -87,7 +87,7 @@ export function HallOfFame({ games, boards }: Props) {
       </div>
 
       <div className="mt-8 text-center">
-        <Link href="/" className="btn lg">
+        <Link href="/juegos" className="btn lg">
           VOLVER A LA BIBLIOTECA
         </Link>
       </div>

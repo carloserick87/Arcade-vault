@@ -5,12 +5,21 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useSession } from "@/lib/session";
 
-type Section = "biblioteca" | "salon" | "acceso";
+type Section = "inicio" | "biblioteca" | "salon" | "acerca" | "acceso";
+
+const LINKS: { href: string; section: Section; label: string }[] = [
+  { href: "/", section: "inicio", label: "Inicio" },
+  { href: "/juegos", section: "biblioteca", label: "Biblioteca" },
+  { href: "/salon", section: "salon", label: "Salón de la Fama" },
+  { href: "/acerca", section: "acerca", label: "Acerca de" },
+];
 
 function sectionOf(pathname: string | null): Section | null {
   if (pathname === null) return null;
-  if (pathname === "/" || pathname.startsWith("/juegos")) return "biblioteca";
+  if (pathname === "/") return "inicio";
+  if (pathname === "/juegos" || pathname.startsWith("/juegos/")) return "biblioteca";
   if (pathname.startsWith("/salon")) return "salon";
+  if (pathname.startsWith("/acerca")) return "acerca";
   if (pathname.startsWith("/acceso")) return "acceso";
   return null;
 }
@@ -32,8 +41,11 @@ function NavView({ pathname }: { pathname: string | null }) {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={cls("biblioteca")}>Biblioteca</Link>
-          <Link href="/salon" className={cls("salon")}>Salón de la Fama</Link>
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className={cls(l.section)}>
+              {l.label}
+            </Link>
+          ))}
         </div>
         <div className="spacer"></div>
         <div className="coin-counter">
@@ -56,8 +68,11 @@ function NavView({ pathname }: { pathname: string | null }) {
       <div className={"av-mobile-backdrop" + (open ? " open" : "")} onClick={close}></div>
       <aside className={"av-mobile-panel" + (open ? " open" : "")}>
         <div className="pixel neon-cyan mb-4 text-[11px]">MENÚ</div>
-        <Link href="/" className={cls("biblioteca")} onClick={close}>Biblioteca</Link>
-        <Link href="/salon" className={cls("salon")} onClick={close}>Salón de la Fama</Link>
+        {LINKS.map((l) => (
+          <Link key={l.href} href={l.href} className={cls(l.section)} onClick={close}>
+            {l.label}
+          </Link>
+        ))}
         <Link href="/acceso" className={cls("acceso")} onClick={close}>
           {user ? "Cuenta" : "Iniciar Sesión"}
         </Link>

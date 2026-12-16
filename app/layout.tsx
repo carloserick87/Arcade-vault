@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { Courier_Prime, JetBrains_Mono, Press_Start_2P } from "next/font/google";
+import { Suspense } from "react";
+import { Nav, NavFallback } from "@/components/nav";
+import { SiteFooter } from "@/components/site-footer";
+import { SessionProvider } from "@/lib/session";
 import "./globals.css";
+
+// adjustFontFallback: false → sin "X Fallback" (Arial ajustada) en la cadena de fuentes.
+// Los glifos fuera del subset latino (▲ ★ ♥ ▾ ▸ ⌕…) caen igual que en la plantilla
+// (Courier New / monospace) y no en Arial.
 
 const pressStart = Press_Start_2P({
   variable: "--font-press-start",
   weight: "400",
   subsets: ["latin"],
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -14,6 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "700"],
   subsets: ["latin"],
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const courierPrime = Courier_Prime({
@@ -21,6 +31,7 @@ const courierPrime = Courier_Prime({
   weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -37,7 +48,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <div className="av-bg" aria-hidden="true" />
         <div className="av-noise" aria-hidden="true" />
-        <div id="root">{children}</div>
+        <div id="root">
+          <SessionProvider>
+            <Suspense fallback={<NavFallback />}>
+              <Nav />
+            </Suspense>
+            <main className="av-main">{children}</main>
+            <SiteFooter />
+          </SessionProvider>
+        </div>
       </body>
     </html>
   );

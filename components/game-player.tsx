@@ -133,7 +133,7 @@ export function GamePlayer({ game }: { game: Game }) {
               <button type="button" className="btn" onClick={restart}>
                 JUGAR DE NUEVO
               </button>
-              <button type="button" className="btn magenta" onClick={() => router.push("/")}>
+              <button type="button" className="btn magenta" onClick={() => router.push("/juegos")}>
                 VOLVER AL VAULT
               </button>
             </div>

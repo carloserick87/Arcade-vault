@@ -43,6 +43,23 @@
   --font-pixel: var(--pixel);
   --font-mono: var(--mono);
   --font-sans: var(--mono);
+
+  /* Animaciones del home (SPEC 02). Nombres propios para no pisar animate-bounce/pulse de Tailwind. */
+  --animate-silo-float: silo-float 6s ease-in-out infinite;
+  --animate-scroll-hint: scroll-hint 1.6s ease-in-out infinite;
+  --animate-tick-in: tick-in 360ms ease-out forwards;
+
+  @keyframes silo-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+  @keyframes scroll-hint {
+    50% { transform: translateY(6px); }
+  }
+  @keyframes tick-in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
 @layer base {
